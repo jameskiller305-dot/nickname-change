@@ -1,0 +1,95 @@
+# RecordingNicknames configuration. Run /nickname reload after editing.
+
+persistence:
+  # Keep nicknames (stored by UUID in plugins/RecordingNicknames/nicknames.yml)
+  # across server restarts. When false, nothing is read from or written to
+  # nicknames.yml and every nickname disappears on restart.
+  # (Recording scenes are always saved in scenes.yml.)
+  enabled: true
+
+display:
+  # Chat messages show the nickname instead of the real name.
+  chat: true
+  # The TAB player list shows the nickname.
+  tab-list: true
+  # Replace the name above the head (hidden vanilla tag + text display, see README).
+  nametag: true
+  # Height of the replacement name tag above the player's head, in blocks.
+  # Increase if it overlaps the head, decrease if it floats too high.
+  nametag-height-offset: 0.3
+  # Death messages (victim and killer) use nicknames.
+  death-messages: true
+  # Join and quit messages use nicknames.
+  join-quit-messages: true
+  # Advancement messages use nicknames.
+  advancement-messages: true
+
+behavior:
+  # Remove a player's nickname when they disconnect.
+  # false = nicknames survive reconnects (recommended while recording).
+  reset-on-quit: false
+  # Tell a player in chat when staff change or reset their nickname.
+  # Leave false while recording so no extra messages appear on screen.
+  notify-target: false
+
+nickname:
+  min-length: 1
+  max-length: 16
+  # Contents of a regular-expression character class. Default: letters, digits, underscore.
+  # Nicknames are single words (no spaces) because they are typed as one command argument.
+  allowed-characters: "A-Za-z0-9_"
+  # Allow &-colour codes such as &6Steve. Codes do not count towards the length limit.
+  allow-color-codes: false
+  # Allow two players to use the same nickname at the same time.
+  allow-duplicates: false
+  # Allow a nickname that equals another player's real username
+  # (online players and players this server already knows). Enable this to swap names.
+  allow-real-player-names: false
+  # Nicknames that can never be used (case-insensitive).
+  blocked-names: []
+
+permissions:
+  # Holders of recordingnicknames.admin may also change their own nickname
+  # without needing recordingnicknames.use.
+  admin-can-change-own: true
+  # Honour recordingnicknames.bypass (blocks others from changing/resetting that player).
+  bypass-enabled: true
+  # The server console ignores bypass.
+  console-ignores-bypass: true
+
+messages:
+  prefix: "<dark_gray>[<gold>RN</gold>]</dark_gray> "
+  usage: "<yellow>Commands:<newline><white>/nickname [name]</white><gray> - set your nickname<newline><white>/nickname reset</white><gray> - restore your identity<newline><white>/nickname [player] [name]</white><gray> - set another player's nickname<newline><white>/nickname reset [player]</white><gray> - reset another player's nickname<newline><white>/nickname list</white><gray> | </gray><white>reload</white><gray> | </gray><white>resetall</white><newline><white>/nickname scene [save|load|delete|list] [name]</white>"
+  scene-usage: "<yellow>Usage: <white>/nickname scene save [name]</white><gray> | </gray><white>load [name]</white><gray> | </gray><white>delete [name]</white><gray> | </gray><white>list</white>"
+  no-permission: "<red>You do not have permission to do that."
+  player-only: "<red>Only players can change their own nickname. Use /nickname [player] [name] from the console."
+  unknown-player: "<red>Unknown player <white><player></white>. They must have joined this server before."
+  target-bypass: "<red><white><player></white> is protected from nickname changes."
+  invalid-length: "<red>Nicknames must be between <white><min></white> and <white><max></white> characters long."
+  invalid-characters: "<red>Nicknames may only contain these characters: <white><allowed></white>"
+  blocked-name: "<red>That nickname is not allowed."
+  duplicate-nickname: "<red>Another player is already using the nickname <white><nickname></white>."
+  name-in-use: "<red><white><nickname></white> is the real username of another player."
+  nickname-set-self: "<green>Your nickname is now <white><nickname></white>."
+  nickname-set-other: "<green><white><player></white> is now shown as <white><nickname></white>."
+  nickname-set-target: "<green>Your nickname was changed to <white><nickname></white>."
+  nickname-reset-self: "<green>Your original identity has been restored."
+  nickname-reset-other: "<green>Restored the original identity of <white><player></white>."
+  nickname-reset-target: "<green>Your original identity has been restored."
+  no-nickname-self: "<red>You are not using a nickname."
+  no-nickname-other: "<red><white><player></white> is not using a nickname."
+  nametag-foreign-team: "<gold><player> is on scoreboard team <white><team></white> (managed by another plugin), so the name above their head was not changed. Chat, TAB and messages were updated."
+  list-header: "<yellow>Players using nicknames (<white><count></white>):"
+  list-entry: "<gray> - <white><player></white> <gray>is shown as</gray> <nickname> <dark_gray>(<status>)"
+  list-empty: "<yellow>No players are currently using nicknames."
+  reload-done: "<green>Configuration reloaded and nicknames re-applied."
+  resetall-done: "<green>Reset <white><count></white> nickname(s)."
+  scene-saved: "<green>Saved scene <white><scene></white> with <white><count></white> nickname(s)."
+  scene-empty: "<red>Nobody is using a nickname, so there is nothing to save."
+  scene-loaded: "<green>Loaded scene <white><scene></white>: <white><applied></white> applied, <white><failed></white> failed."
+  scene-deleted: "<green>Deleted scene <white><scene></white>."
+  scene-not-found: "<red>No scene named <white><scene></white>."
+  scene-invalid-name: "<red>Scene names may only contain letters, digits, '_' and '-' (max 32)."
+  scene-list-header: "<yellow>Saved scenes:"
+  scene-list-entry: "<gray> - <white><scene></white> <dark_gray>(<count> nicknames)"
+  scene-list-empty: "<yellow>No scenes saved yet."

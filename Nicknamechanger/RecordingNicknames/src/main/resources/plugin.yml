@@ -1,0 +1,25 @@
+name: RecordingNicknames
+version: '${project.version}'
+main: com.recordingnicknames.RecordingNicknamesPlugin
+api-version: '1.21'
+description: Disguise players with custom nicknames for scripted Minecraft SMP recordings.
+
+commands:
+  nickname:
+    description: Manage recording nicknames.
+    usage: /<command> [name|reset|list|reload|resetall|scene]
+    aliases: [rnick]
+
+permissions:
+  recordingnicknames.use:
+    description: Change your own nickname.
+    default: op
+  recordingnicknames.admin:
+    description: Change and reset other players' nicknames, list nicknames, manage recording scenes.
+    default: op
+  recordingnicknames.reload:
+    description: Reload the plugin configuration.
+    default: op
+  recordingnicknames.bypass:
+    description: Prevent others from changing your nickname.
+    default: false
